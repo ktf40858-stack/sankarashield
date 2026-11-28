@@ -1,5 +1,25 @@
 [
  {
+  "slug": "you-also-bought-the-code-inside-why-bundled-third-party-software-is-now",
+  "title": "You also bought the code inside: why bundled third-party software is now the weak point of network appliances.",
+  "topic": "Vulnerabilities",
+  "date": "2026-11-30",
+  "minutes": 5,
+  "excerpt": "When a company buys a firewall, a VPN gateway or a management appliance, it thinks it is buying one product from one vendor. In reality it is buying a small operating system: a…",
+  "tags": [
+   "CyberSecurity",
+   "NetworkSecurity",
+   "SupplyChainSecurity",
+   "SBOM",
+   "VulnerabilityManagement",
+   "Firewall",
+   "CISA",
+   "InfoSec"
+  ],
+  "image": "you-also-bought-the-code-inside-why-bundled-third-party-software-is-now-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "a-bot-can-call-itself-anything-why-ai-agent-names-are-not-identities",
   "title": "A bot can call itself anything: why AI agent names are not identities, and what network teams should verify instead.",
   "topic": "AI Security",
