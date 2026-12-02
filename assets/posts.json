@@ -1,5 +1,25 @@
 [
  {
+  "slug": "15-minutes-to-exploit-45-days-to-patch-how-to-survive-the-gap-at-the",
+  "title": "15 minutes to exploit, 45 days to patch: how to survive the gap at the edge of your network.",
+  "topic": "Network Infrastructure",
+  "date": "2026-12-02",
+  "minutes": 6,
+  "excerpt": "Every security team knows the feeling. A critical vulnerability is announced in a firewall, a VPN gateway or a remote access appliance. The advisory is clear, the fix exists, and…",
+  "tags": [
+   "NetworkSecurity",
+   "CyberSecurity",
+   "Cisco",
+   "VulnerabilityManagement",
+   "ZeroTrust",
+   "Firewall",
+   "VPN",
+   "CISA"
+  ],
+  "image": "15-minutes-to-exploit-45-days-to-patch-how-to-survive-the-gap-at-the-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "you-also-bought-the-code-inside-why-bundled-third-party-software-is-now",
   "title": "You also bought the code inside: why bundled third-party software is now the weak point of network appliances.",
   "topic": "Vulnerabilities",
