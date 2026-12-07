@@ -1,5 +1,25 @@
 [
  {
+  "slug": "the-patch-was-ready-before-the-attack-what-the-openemr-campaign-teaches",
+  "title": "The patch was ready before the attack: what the OpenEMR campaign teaches small clinics.",
+  "topic": "Vulnerabilities",
+  "date": "2026-12-07",
+  "minutes": 6,
+  "excerpt": "The CVEs were assigned on November 8, 2026. The attacks started on November 9. The version that fixes the flaws had been available since late October. That is the short story of…",
+  "tags": [
+   "HealthcareIT",
+   "CyberSecurity",
+   "NetworkSecurity",
+   "HIPAA",
+   "PatientData",
+   "ZeroTrust",
+   "VulnerabilityManagement",
+   "OpenEMR"
+  ],
+  "image": "the-patch-was-ready-before-the-attack-what-the-openemr-campaign-teaches-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "15-minutes-to-exploit-45-days-to-patch-how-to-survive-the-gap-at-the",
   "title": "15 minutes to exploit, 45 days to patch: how to survive the gap at the edge of your network.",
   "topic": "Network Infrastructure",
