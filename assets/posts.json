@@ -1,5 +1,25 @@
 [
  {
+  "slug": "a-defense-tool-became-an-attack-machine-what-artex-teaches-clinics-and",
+  "title": "A defense tool became an attack machine: what ARTEX teaches clinics and small organizations.",
+  "topic": "Threat Intelligence",
+  "date": "2026-12-11",
+  "minutes": 6,
+  "excerpt": "On December 4, 2026, The New York Times reported that US officials suspect China-linked hackers used an AI framework called ARTEX in recent breaches of federal systems. The next…",
+  "tags": [
+   "CyberSecurity",
+   "HealthcareIT",
+   "AI",
+   "IncidentResponse",
+   "NetworkSecurity",
+   "ZeroTrust",
+   "ThreatIntelligence",
+   "FBI"
+  ],
+  "image": "a-defense-tool-became-an-attack-machine-what-artex-teaches-clinics-and-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "the-patch-was-ready-before-the-attack-what-the-openemr-campaign-teaches",
   "title": "The patch was ready before the attack: what the OpenEMR campaign teaches small clinics.",
   "topic": "Vulnerabilities",
