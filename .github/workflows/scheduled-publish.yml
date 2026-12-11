@@ -1,0 +1,61 @@
+# Scheduled publishing: merges a "scheduled-YYYY-MM-DD" branch into main
+# on that date, then asks GitHub Pages to rebuild the site (served from main).
+# Times are UTC. December = EST (UTC-5): 12:35 UTC = 7:35 a.m. Eastern.
+# A second run at 12:50 UTC is a backup in case GitHub delays or skips the first one.
+# To schedule a new article: push it to scheduled-YYYY-MM-DD and add the cron lines below.
+name: Scheduled publish
+
+on:
+  schedule:
+    - cron: "35 12 11 12 *"
+    - cron: "50 12 11 12 *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Branch date to publish (YYYY-MM-DD), empty = today (UTC)"
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge the branch scheduled for today
+        id: merge
+        run: |
+          DAY="${{ github.event.inputs.date }}"
+          [ -z "$DAY" ] && DAY="$(date -u +%Y-%m-%d)"
+          BRANCH="scheduled-$DAY"
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "No branch $BRANCH: nothing to publish (already done or not scheduled)."
+            echo "done=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BRANCH"
+          git merge --ff-only "origin/$BRANCH" || git merge --no-edit "origin/$BRANCH"
+          git push origin main
+          git push origin --delete "$BRANCH"
+          echo "done=true" >> "$GITHUB_OUTPUT"
+          echo "Published $BRANCH"
+
+      - name: Request a GitHub Pages build
+        if: steps.merge.outputs.done == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Build request refused: the push should still trigger the build."
