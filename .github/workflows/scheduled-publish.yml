@@ -1,14 +1,19 @@
-# Scheduled publishing: merges a "scheduled-YYYY-MM-DD" branch into main
-# on that date, then asks GitHub Pages to rebuild the site (served from main).
-# Times are UTC. December = EST (UTC-5): 12:35 UTC = 7:35 a.m. Eastern.
-# A second run at 12:50 UTC is a backup in case GitHub delays or skips the first one.
-# To schedule a new article: push it to scheduled-YYYY-MM-DD and add the cron lines below.
+# Scheduled publishing: every morning, merges the branch "scheduled-YYYY-MM-DD" for
+# today's UTC date (if it exists), then asks GitHub Pages to rebuild the site.
+# GitHub cron is best-effort and can skip runs (it skipped both runs on 2026-12-11),
+# so it tries 5 times a day, every 30 min. Runs in GitHub's cloud: the PC can be off.
+# Winter (EST, UTC-5): 6:35, 7:05, 7:35, 8:05, 8:35 a.m. Summer (EDT): one hour later.
+# Once the branch is merged it is deleted, so the later runs do nothing.
+# To schedule an article: push it to scheduled-YYYY-MM-DD. Nothing to edit here.
 name: Scheduled publish
 
 on:
   schedule:
-    - cron: "35 12 11 12 *"
-    - cron: "50 12 11 12 *"
+    - cron: "35 11 * * *"
+    - cron: "5 12 * * *"
+    - cron: "35 12 * * *"
+    - cron: "5 13 * * *"
+    - cron: "35 13 * * *"
   workflow_dispatch:
     inputs:
       date:
