@@ -1,5 +1,25 @@
 [
  {
+  "slug": "they-are-not-attacking-your-firewall-anymore-what-the-fortimanager-flaw",
+  "title": "They are not attacking your firewall anymore: what the FortiManager flaw teaches clinics and small organizations.",
+  "topic": "Vulnerabilities",
+  "date": "2026-12-14",
+  "minutes": 6,
+  "excerpt": "On December 9, 2026, Fortinet published security advisory FG-IR-26-290 for CVE-2026-147577 , a critical vulnerability in FortiManager and FortiAnalyzer. Fortinet rated it 9.6 out…",
+  "tags": [
+   "CyberSecurity",
+   "Fortinet",
+   "NetworkSecurity",
+   "HealthcareIT",
+   "VulnerabilityManagement",
+   "Firewall",
+   "MSP",
+   "ThreatIntelligence"
+  ],
+  "image": "they-are-not-attacking-your-firewall-anymore-what-the-fortimanager-flaw-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "a-defense-tool-became-an-attack-machine-what-artex-teaches-clinics-and",
   "title": "A defense tool became an attack machine: what ARTEX teaches clinics and small organizations.",
   "topic": "Threat Intelligence",
