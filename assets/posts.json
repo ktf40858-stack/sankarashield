@@ -1,5 +1,25 @@
 [
  {
+  "slug": "patched-is-not-the-same-as-clean-what-nemesiis-teaches-clinics-and",
+  "title": "Patched is not the same as clean: what NemesIIS teaches clinics and small organizations about the hours after a fix.",
+  "topic": "Vulnerabilities",
+  "date": "2026-12-16",
+  "minutes": 6,
+  "excerpt": "On December 8, 2026, Microsoft patched CVE-2026-142748 , a critical flaw in Internet Information Services (IIS) that researchers nicknamed NemesIIS. The next day, CISA added it to…",
+  "tags": [
+   "CyberSecurity",
+   "NetworkSecurity",
+   "IncidentResponse",
+   "HealthcareIT",
+   "VulnerabilityManagement",
+   "Microsoft",
+   "ThreatHunting",
+   "WindowsServer"
+  ],
+  "image": "patched-is-not-the-same-as-clean-what-nemesiis-teaches-clinics-and-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "they-are-not-attacking-your-firewall-anymore-what-the-fortimanager-flaw",
   "title": "They are not attacking your firewall anymore: what the FortiManager flaw teaches clinics and small organizations.",
   "topic": "Vulnerabilities",
