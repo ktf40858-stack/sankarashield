@@ -1,5 +1,25 @@
 [
  {
+  "slug": "can-you-switch-off-your-ai-agent-in-under-an-hour",
+  "title": "Can you switch off your AI agent in under an hour?",
+  "topic": "AI Security",
+  "date": "2026-12-18",
+  "minutes": 7,
+  "excerpt": "What the RSA AI agent report teaches small businesses and clinics about the kill switch. Four in ten organizations say an AI agent has already caused a security incident. That is…",
+  "tags": [
+   "CyberSecurity",
+   "AIAgents",
+   "IdentitySecurity",
+   "AISecurity",
+   "ZeroTrust",
+   "IncidentResponse",
+   "HealthcareIT",
+   "SMB"
+  ],
+  "image": "can-you-switch-off-your-ai-agent-in-under-an-hour-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "patched-is-not-the-same-as-clean-what-nemesiis-teaches-clinics-and",
   "title": "Patched is not the same as clean: what NemesIIS teaches clinics and small organizations about the hours after a fix.",
   "topic": "Vulnerabilities",
