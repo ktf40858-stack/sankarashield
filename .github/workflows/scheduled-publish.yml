@@ -1,20 +1,25 @@
-# Scheduled publishing: every morning, merges the branch "scheduled-YYYY-MM-DD" for
-# today's UTC date (if it exists), then asks GitHub Pages to rebuild the site.
-# GitHub cron is best-effort and can skip runs (it skipped both runs on 2026-12-11),
-# so it tries 5 times a day from 8:00 a.m. (EST). A second, independent timer (cloud task)
-# also triggers it by workflow_dispatch. Runs in GitHub's cloud: the PC can be off.
-# Winter (EST, UTC-5): 8:00, 8:15, 8:30, 8:45, 9:15 a.m. Summer (EDT): one hour later.
+# Scheduled publishing: merges the branch "scheduled-YYYY-MM-DD" (New York date) into
+# main and asks GitHub Pages to rebuild, so the article is online at 8:00 a.m. Eastern.
+# GitHub cron is best-effort: it skipped runs on 2026-12-11 and started the 8:00 run
+# 5 hours late on 2026-12-18. So runs START EARLY (2:30 a.m. ET onward) and, when a
+# branch is scheduled for today, WAIT until 7:58 a.m. ET before merging (the Pages build
+# takes ~1-2 min, so the page is live at ~8:00). Late runs publish at once.
+# DST is handled (America/New_York). Backup: Windows task on the PC at 7:58:30 a.m.
 # Once the branch is merged it is deleted, so the later runs do nothing.
 # To schedule an article: push it to scheduled-YYYY-MM-DD. Nothing to edit here.
 name: Scheduled publish
 
 on:
   schedule:
+    - cron: "30 7 * * *"
+    - cron: "0 9 * * *"
+    - cron: "30 10 * * *"
+    - cron: "0 12 * * *"
     - cron: "0 13 * * *"
-    - cron: "15 13 * * *"
-    - cron: "30 13 * * *"
+    - cron: "20 13 * * *"
     - cron: "45 13 * * *"
     - cron: "15 14 * * *"
+    - cron: "0 15 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -32,6 +37,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -43,12 +49,25 @@ jobs:
         id: merge
         run: |
           DAY="${{ github.event.inputs.date }}"
-          [ -z "$DAY" ] && DAY="$(date -u +%Y-%m-%d)"
+          [ -z "$DAY" ] && DAY="$(TZ=America/New_York date +%Y-%m-%d)"
           BRANCH="scheduled-$DAY"
           if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
             echo "No branch $BRANCH: nothing to publish (already done or not scheduled)."
             echo "done=false" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TARGET=$(TZ=America/New_York date -d "$DAY 07:58:00" +%s)
+            NOW=$(date +%s)
+            if [ "$NOW" -lt "$TARGET" ]; then
+              echo "Waiting $((TARGET-NOW)) s until 7:58 a.m. ET..."
+              sleep $((TARGET-NOW))
+            fi
+            if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+              echo "Branch $BRANCH already published by another run."
+              echo "done=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
