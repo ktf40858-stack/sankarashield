@@ -1,0 +1,99 @@
+# Publish at an exact time, with no dependency on the owner's PC and no dependency on
+# GitHub cron (which ran 4-5 hours late on this repository in December 2026).
+# How it works: a run started by hand (workflow_dispatch) waits up to 5 h 30; if the
+# target time is still further away, it starts the next run itself (workflow_dispatch
+# from GITHUB_TOKEN is allowed and starts at once) and exits. The last run waits until
+# the exact time, merges "scheduled-YYYY-MM-DD" into the default branch, deletes the
+# branch and asks GitHub Pages to rebuild. Deleting the branch stops the chain.
+# Start the chain once, after pushing the branch:
+#   gh workflow run publish-at.yml -R OWNER/REPO -f date=YYYY-MM-DD
+# Default time 07:57:30 New York time (Pages build ~1-2 min -> live at ~8:00).
+# The cron workflow scheduled-publish.yml stays as a backup (it merges at 7:58:00 only
+# if the branch still exists).
+name: Publish at exact time
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Branch date to publish (YYYY-MM-DD)"
+        required: true
+      at:
+        description: "Time in New York (HH:MM:SS)"
+        required: false
+        default: "07:57:30"
+      relay_after:
+        description: "Seconds before relaying to a new run (tests only)"
+        required: false
+        default: "19800"
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency:
+  group: publish-at-${{ github.event.inputs.date }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Wait, relay or publish
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ github.event.inputs.date }}
+          AT: ${{ github.event.inputs.at }}
+          MAIN: ${{ github.event.repository.default_branch }}
+          RELAY: ${{ github.event.inputs.relay_after }}
+        run: |
+          BRANCH="scheduled-$DAY"
+          TARGET=$(TZ=America/New_York date -d "$DAY $AT" +%s)
+          echo "Target: $(TZ=America/New_York date -d @$TARGET) (New York)"
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "No branch $BRANCH: nothing to publish (already published or cancelled)."
+            echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          REM=$(( TARGET - $(date +%s) ))
+          LIMIT=${RELAY:-19800}   # 5 h 30 by default, under the 6 h job limit
+          if [ "$REM" -gt "$LIMIT" ]; then
+            echo "Target in $REM s: waiting $LIMIT s, then relaying to a new run."
+            sleep "$LIMIT"
+            if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+              echo "Branch $BRANCH gone: chain stopped."
+              echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            gh workflow run publish-at.yml -R "${{ github.repository }}" --ref "$MAIN" -f date="$DAY" -f at="$AT" -f relay_after="$LIMIT"
+            echo "Relayed."
+            echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$REM" -gt 0 ]; then echo "Waiting $REM s..."; sleep "$REM"; fi
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "Branch $BRANCH already published by another run."
+            echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BRANCH" "$MAIN"
+          git reset --hard "origin/$MAIN"
+          git merge --ff-only "origin/$BRANCH" || git merge --no-edit "origin/$BRANCH"
+          git push origin "HEAD:$MAIN"
+          git push origin --delete "$BRANCH"
+          echo "done=true" >> "$GITHUB_OUTPUT"
+          echo "Published $BRANCH at $(TZ=America/New_York date)"
+
+      - name: Request a GitHub Pages build
+        if: steps.merge.outputs.done == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Build request refused: the push should still trigger the build."
