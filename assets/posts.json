@@ -1,5 +1,25 @@
 [
  {
+  "slug": "the-fix-shipped-in-september-the-warning-came-in-december",
+  "title": "The fix shipped in September, the warning came in December",
+  "topic": "Vulnerabilities",
+  "date": "2026-12-21",
+  "minutes": 7,
+  "excerpt": "what the Cisco ASA and FTD VPN flaw teaches small organizations about \"optional\" firewall updates. On December 16, 2026, Cisco disclosed CVE-2026-131524 , a vulnerability rated…",
+  "tags": [
+   "CyberSecurity",
+   "NetworkSecurity",
+   "Cisco",
+   "Firewall",
+   "VPN",
+   "VulnerabilityManagement",
+   "ZeroDay",
+   "HealthcareIT"
+  ],
+  "image": "the-fix-shipped-in-september-the-warning-came-in-december-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "can-you-switch-off-your-ai-agent-in-under-an-hour",
   "title": "Can you switch off your AI agent in under an hour?",
   "topic": "AI Security",
