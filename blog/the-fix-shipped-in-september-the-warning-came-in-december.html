@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fix shipped in September, the warning came in December | SankaraShield Insights</title>
+<meta name="description" content="what the Cisco ASA and FTD VPN flaw teaches small organizations about "optional" firewall updates. On December 16, 2026, Cisco disclosed CVE-2026-131524 , a vulnerability rated…">
+<link rel="canonical" href="https://www.sankarashield.com/blog/the-fix-shipped-in-september-the-warning-came-in-december.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SankaraShield">
+<meta property="og:title" content="The fix shipped in September, the warning came in December | SankaraShield Insights">
+<meta property="og:description" content="what the Cisco ASA and FTD VPN flaw teaches small organizations about "optional" firewall updates. On December 16, 2026, Cisco disclosed CVE-2026-131524 , a vulnerability rated…">
+<meta property="og:url" content="https://www.sankarashield.com/blog/the-fix-shipped-in-september-the-warning-came-in-december.html">
+<meta property="og:image" content="https://www.sankarashield.com/assets/blog/the-fix-shipped-in-september-the-warning-came-in-december.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6D28D9">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,380;6..72,420;6..72,600&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The fix shipped in September, the warning came in December", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "SankaraShield", "url": "https://www.sankarashield.com"}, "publisher": {"@type": "Organization", "name": "SankaraShield", "logo": {"@type": "ImageObject", "url": "https://www.sankarashield.com/assets/img/logo-256.png"}}, "mainEntityOfPage": "https://www.sankarashield.com/blog/the-fix-shipped-in-september-the-warning-came-in-december.html", "description": "what the Cisco ASA and FTD VPN flaw teaches small organizations about \"optional\" firewall updates. On December 16, 2026, Cisco disclosed CVE-2026-131524 , a vulnerability rated…", "keywords": "CyberSecurity, NetworkSecurity, Cisco, Firewall, VPN, VulnerabilityManagement, ZeroDay, HealthcareIT", "image": "https://www.sankarashield.com/assets/blog/the-fix-shipped-in-september-the-warning-came-in-december.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav site-nav" aria-label="Main">
+      <a class="brand" href="../index.html" aria-label="SankaraShield home">
+        <img class="brand-mark" src="../assets/img/brand-mark.png" alt="" width="126" height="132" decoding="async">
+        <span class="brand-name">Sankara<span>Shield</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <path d="M2 5h14M2 9h14M2 13h14"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../solutions.html">Solutions</a></li>
+        <li><a href="../blog/index.html" class="active">Insights</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="../contact.html">Request a quote</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+  <div class="wrap wrap-narrow article-head">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span>&rsaquo;</span>
+      <a href="index.html">Insights</a><span>&rsaquo;</span>
+      <span>Vulnerabilities</span>
+    </div>
+    <h1>The fix shipped in September, the warning came in December</h1>
+    <div class="article-meta">
+      <span class="post-topic">Vulnerabilities</span>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <time datetime="2026-12-21">December 21, 2026</time>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <span>7 min read</span>
+    </div>
+  </div>
+  <div class="wrap wrap-narrow">
+    <figure class="article-hero"><img src="../assets/blog/the-fix-shipped-in-september-the-warning-came-in-december.jpg" alt="" width="1200" height="675" loading="eager" decoding="async"></figure>
+    <div class="prose">
+<p class="first-para">what the Cisco ASA and FTD VPN flaw teaches small organizations about "optional" firewall updates.</p>
+<p>On December 16, 2026, Cisco disclosed <span class="cve">CVE-2026-131524</span>, a vulnerability rated 10.0 out of 10 in the VPN web server of its Secure Firewall ASA and Secure Firewall Threat Defense (FTD) software. The same day, CISA added it to its Known Exploited Vulnerabilities catalog and gave federal agencies until December 19 to fix it.</p>
+<p>The part that matters most is not the score. It is the timeline. According to Cisco, the fix was already included in its September 2026 hardening releases. Cisco's security team became aware of exploitation in November. The public warning came in December. Organizations that skipped a "routine" firewall update in the fall may have been exposed for weeks without any alert telling them so.</p>
+<p>This brief covers what is reported, what is not clear yet, and what a clinic, a small organization or its IT provider should do this week on any Cisco firewall that runs remote access VPN. Facts are as reported by the sources listed at the end as of December 18, 2026. Where the sources disagree, we say so.</p>
+<h2>WHAT IS REPORTED</h2>
+<p>THE FLAW — <span class="cve">CVE-2026-131524</span> is a heap-based buffer overflow in the web server that handles VPN connections on Cisco ASA and FTD. It is caused by improper handling of an internal buffer. A remote attacker does not need a VPN account, a password or a certificate to trigger it.</p>
+<p>THE SCORE — Cisco rates it 10.0 on the CVSS scale, the maximum.</p>
+<p>THE AFFECTED DEVICES — Cisco Secure Firewall ASA and Secure Firewall Threat Defense software with SSL VPN or IKEv2 remote access VPN with client services enabled. In practice, that covers most firewalls used to let employees, doctors or contractors connect from outside.</p>
+<p>THE MANAGEMENT CONSOLE — Cisco says its Secure Firewall Management Center (FMC) software is not affected by this flaw itself, but the ASA and FTD devices it manages can still be exposed.</p>
+<p>THE FIX — according to Cisco's advisory, the flaw is fixed in the first fixed releases of its September 2026 ASA, FTD and FMC hardening release. There is no workaround. The only remediation is to upgrade.</p>
+<p>THE EXPLOITATION — Cisco's product security team (PSIRT) says it became aware of active exploitation in November 2026.</p>
+<p>THE CISA CATALOG — CISA added the flaw to its Known Exploited Vulnerabilities catalog on December 16, 2026, with a remediation deadline of December 19, 2026, for federal agencies.</p>
+<p>THE DISCOVERY — according to the reporting, the bug was found while resolving a Cisco Technical Assistance Center (TAC) support case, not through a public research disclosure.</p>
+<p>THE COMPANION FLAWS — Cisco disclosed four other SSL VPN authentication flaws in a separate advisory at the same time. According to the sources we read, those are not reported as exploited.</p>
+<h2>WHAT IS NOT CLEAR YET</h2>
+<p>THE IMPACT — sources describe it differently. Some say the flaw lets an unauthenticated attacker run code as root on the firewall. Others say it can either crash the device or run code as root. Either outcome is serious: one takes your remote access offline, the other hands the attacker the device that sees all your traffic.</p>
+<p>THE ATTACKER — no public source we read names who is exploiting this flaw. We do not attribute it.</p>
+<p>THE VICTIMS — we found no public list of affected organizations and no confirmed count of compromised devices.</p>
+<p>THE CVE NUMBERS — some news coverage mixes this flaw with other Cisco firewall and email gateway vulnerabilities disclosed this year. Always check the CVE identifier against Cisco's own advisory before acting.</p>
+<h2>WHY "HARDENING RELEASE" DOES NOT MEAN OPTIONAL</h2>
+<p>THE WORDING HIDES THE RISK — a release called "hardening" sounds like a nice-to-have. Here, it contained the fix for a flaw that was later exploited and rated 10.0. Many teams schedule those updates for "later" because nothing urgent is announced.</p>
+<p>THE SILENT WINDOW — between September and December 16, the fix existed but the risk was not public. Organizations that updated early were protected. Organizations that waited for a warning were not, and they could not know it.</p>
+<p>THE PATTERN — this is the third Cisco firewall zero-day reported in 2026. In August, a denial-of-service flaw hit ASA and FTD. In October, another SSL VPN flaw was exploited as part of the ArcaneDoor campaign, and CISA ordered federal agencies to secure their Cisco firewalls within 24 hours. Now December. The VPN portal has become the front door attackers test first.</p>
+<p>THE EDGE IS A TARGET — a firewall sits between the internet and everything you own. It is rarely watched as closely as a laptop or a server, it often has no endpoint protection, and it is updated less often. An attacker with root on that device can see traffic, harvest credentials and open paths into the internal network.</p>
+<h2>WHY SMALL ORGANIZATIONS ARE EXPOSED</h2>
+<p>THE BOX THAT "JUST WORKS" — clinics, small practices, municipalities and local businesses often have one firewall installed years ago by a vendor. It runs the VPN that staff use every day, and it gets updated once a year, if ever.</p>
+<p>THE FORGOTTEN SITES — branch offices, a second clinic, a warehouse or a remote site often have their own firewall that nobody inventories.</p>
+<p>THE CONTRACT GAP — many small organizations pay an IT provider for Windows updates and antivirus. Firewall firmware is often outside that scope, or handled "on request."</p>
+<p>THE AUTOMATED SCANS — attackers do not choose victims by name. They scan the internet for exposed VPN portals and test them all. A small clinic's firewall is as visible to them as a bank's.</p>
+<h2>FIVE QUESTIONS FOR YOUR IT PROVIDER THIS WEEK</h2>
+<p>DO WE RUN CISCO ASA OR FTD — list every Cisco firewall you own, including branch offices and devices managed by a vendor on your behalf.</p>
+<p>IS REMOTE ACCESS VPN ENABLED — ask whether SSL VPN or IKEv2 remote access with client services is turned on. If the answer is "I don't know," assume it is.</p>
+<p>WHICH VERSION ARE WE RUNNING, AND WHEN WAS IT UPGRADED — compare it with the fixed releases in Cisco's advisory. If the device was not upgraded since September, it is exposed.</p>
+<p>HAS ANYONE CHECKED FOR SIGNS OF COMPROMISE — exploitation started in November. Ask whether the device was reviewed for unexpected reloads, crash files, new accounts or unapproved configuration changes since then.</p>
+<p>WHERE DO THE FIREWALL LOGS GO — if the logs stay only on the firewall, an attacker who controls it can erase them. They should be sent to a separate system or a SIEM.</p>
+<h2>FOR THE PEOPLE WHO RUN THE FIREWALLS</h2>
+<p>UPGRADE AS AN EMERGENCY CHANGE — a flaw in the CISA catalog with a 10.0 score and no workaround does not wait for the next maintenance window. Use Cisco's software checker to find the right fixed release for your train.</p>
+<p>ASSUME COMPROMISE IF YOU WERE BEHIND — patching closes the door. It does not remove an attacker who used the flaw before. Review the period from November onward, not only this week.</p>
+<p>LOOK FOR WARNING SIGNS — unexpected reloads, crash dumps, new local users, configuration changes without a ticket, unusual VPN sessions or logins from unexpected countries.</p>
+<p>ROTATE SECRETS STORED ON THE DEVICE — local administrator passwords, VPN pre-shared keys, certificates and the service accounts used for LDAP or RADIUS should be considered possibly exposed on any device that was vulnerable.</p>
+<p>SHRINK THE ATTACK SURFACE — restrict who can reach the VPN portal, use geographic filtering where it fits your users, and keep management interfaces off the internet entirely.</p>
+<p>SEND LOGS OUT — forward firewall logs to a SIEM or a log server, and alert on reloads and configuration changes. The device that protects everything else should never be your blind spot.</p>
+<p>TREAT HARDENING RELEASES AS SECURITY UPDATES — put them on the same schedule as critical patches, not on the "when we have time" list.</p>
+<h2>THE BIGGER PICTURE</h2>
+<p><span class="cve">CVE-2026-131524</span> will be patched everywhere eventually. The lesson should stay. A vendor can fix a flaw months before anyone hears about it. Attackers can exploit it before the public warning. And the organizations that stay safe are the ones that update their edge devices on a schedule, not on a headline.</p>
+<p>For SankaraShield, the rule for firewalls and VPNs is simple: inventory, upgrade on a schedule, watch the logs, and after every critical edge flaw, check whether someone got in before the fix.</p>
+<p>When was the last time you upgraded the firewall that runs your VPN?</p>
+<p>Sources: Cisco Security Advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV (December 16, 2026); CISA Known Exploited Vulnerabilities catalog (December 16, 2026); CERT-EU, Security Advisory 2026-028, "Critical Vulnerability in Cisco ASA and FTD" (December 2026); Censys, advisory on <span class="cve">CVE-2026-131524</span> (December 16, 2026); Security Boulevard, "<span class="cve">CVE-2026-131524</span>: Frequently asked questions" (December 2026); Micheal Garner, "The Cisco ASA and FTD VPN Bug Cisco Fixed in September and Disclosed in December" (December 2026); BleepingComputer, coverage of the October 2026 Cisco firewall zero-day (October 2026).</p>
+<p>This brief is for general information and is not legal or compliance advice.</p>
+    </div>
+    <div class="article-tags"><span class="tag">#CyberSecurity</span><span class="tag">#NetworkSecurity</span><span class="tag">#Cisco</span><span class="tag">#Firewall</span><span class="tag">#VPN</span><span class="tag">#VulnerabilityManagement</span><span class="tag">#ZeroDay</span><span class="tag">#HealthcareIT</span></div>
+    <nav class="article-nav"><a class="prev" href="can-you-switch-off-your-ai-agent-in-under-an-hour.html"><span class="dir">&larr; Previous</span><span class="t">Can you switch off your AI agent in under an hour?</span></a></nav>
+    <div class="mt-48"></div>
+  </div>
+</article>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="cta-panel">
+      <span class="eyebrow eyebrow-plain" style="color:#DDD6FE">Turn the analysis into a plan</span>
+      <h2 class="h2 mt-8">The gap between knowing the risk and closing it is a purchase order and a weekend.</h2>
+      <p>We specify, source and deploy the equipment that closes it &mdash; firewalls, segmentation,
+         secure remote access &mdash; and we support it afterwards.</p>
+      <div class="btn-row mt-24">
+        <a class="btn btn-primary" href="../contact.html">Talk to an engineer
+          <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9m0 0-3.4-3.4M12 8l-3.4 3.4"/></svg></a>
+        <a class="btn btn-outline" href="index.html">More insights</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a class="brand" href="../index.html">
+          <img class="brand-mark" src="../assets/img/brand-mark.png" alt="" width="126" height="132" decoding="async">
+          <span class="brand-name">Sankara<span>Shield</span></span>
+        </a>
+        <p>Network and security infrastructure &mdash; specified, sourced, deployed and supported.
+           Certified engineering, vendor-neutral advice.</p>
+        <div class="social mt-16">
+          <a href="https://www.linkedin.com/in/kodjo-apedoh-03030990/" aria-label="LinkedIn" rel="noopener" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.35c0-1.28-.02-2.92-1.78-2.92-1.78 0-2.05 1.39-2.05 2.83V21H9z"/></svg>
+          </a>
+          <a href="https://github.com/ktf40858-stack" aria-label="GitHub" rel="noopener" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../solutions.html">Solutions</a></li>
+          <li><a href="../blog/index.html">Insights</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Capabilities</h4>
+        <ul>
+          <li><a href="../solutions.html#infrastructure">Network infrastructure</a></li>
+          <li><a href="../solutions.html#security">Security &amp; firewalls</a></li>
+          <li><a href="../solutions.html#deployment">Design &amp; deployment</a></li>
+          <li><a href="../solutions.html#support">Support &amp; monitoring</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@sankarashield.com">contact@sankarashield.com</a></li>
+          <li><a href="../contact.html">Request a quote</a></li>
+          <li><a href="../about.html#careers">Careers &amp; recruiters</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SankaraShield. Arlington, Virginia, United States.</p>
+      <p>Built as a static site. No trackers, no cookies.</p>
+    </div>
+    <p class="legal-note">Vendor and product names referenced on this site are trademarks of their respective
+       owners. Their mention describes the technologies SankaraShield specifies, deploys and supports, and does
+       not imply any partnership, endorsement or authorised-reseller status unless explicitly stated.</p>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
