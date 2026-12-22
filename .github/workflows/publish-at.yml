@@ -85,7 +85,13 @@ jobs:
               echo "Branch $BRANCH gone: chain stopped."
               echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
-            gh workflow run publish-at.yml -R "${{ github.repository }}" --ref "$MAIN" -f date="$DAY" -f at="$AT" -f relay_after="$LIMIT"
+            OK=0
+            for TRY in 1 2 3; do
+              if gh workflow run publish-at.yml -R "${{ github.repository }}" --ref "$MAIN" -f date="$DAY" -f at="$AT" -f relay_after="$LIMIT"; then OK=1; break; fi
+              echo "Relay attempt $TRY failed, retrying in 20 s..."; sleep 20
+            done
+            # A failed relay fails this run, so GitHub emails the owner.
+            [ "$OK" = 1 ] || { echo "::error::Relay failed 3 times: the chain is broken."; exit 1; }
             echo "Relayed."
             echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
           fi

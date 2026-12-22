@@ -77,6 +77,10 @@ jobs:
           git push origin --delete "$BRANCH"
           echo "done=true" >> "$GITHUB_OUTPUT"
           echo "Published $BRANCH"
+          # ALARM: if this cron backup had to publish after 8:05 a.m. ET, the exact-time
+          # chain (publish-at.yml) failed. Mark the run as failed so GitHub emails the owner.
+          LATE_LIMIT=$(TZ=America/New_York date -d "$DAY 08:05:00" +%s)
+          if [ "$(date +%s)" -gt "$LATE_LIMIT" ]; then echo "late=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Request a GitHub Pages build
         if: steps.merge.outputs.done == 'true'
@@ -84,3 +88,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Build request refused: the push should still trigger the build."
+
+      - name: ALARM - published late (the exact-time chain did not run)
+        if: steps.merge.outputs.late == 'true'
+        run: |
+          echo "::error::Article published LATE by the cron backup: publish-at.yml did not publish at 7:57:30 ET. Check its runs."
+          exit 1
