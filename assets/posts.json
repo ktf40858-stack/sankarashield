@@ -1,5 +1,24 @@
 [
  {
+  "slug": "the-ehr-went-dark-for-five-days-what-the-advancedmd-outage-teaches",
+  "title": "The EHR went dark for five days: what the AdvancedMD outage teaches clinics about working without their vendor.",
+  "topic": "Security Operations",
+  "date": "2026-12-23",
+  "minutes": 6,
+  "excerpt": "On December 17, 2026, AdvancedMD took its healthcare platform offline after identifying unauthorized activity in its environment. According to figures from the company's own…",
+  "tags": [
+   "CyberSecurity",
+   "Healthcare",
+   "HIPAA",
+   "EHR",
+   "BusinessContinuity",
+   "SmallBusiness",
+   "HealthcareIT"
+  ],
+  "image": "the-ehr-went-dark-for-five-days-what-the-advancedmd-outage-teaches-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "the-fix-shipped-in-september-the-warning-came-in-december",
   "title": "The fix shipped in September, the warning came in December",
   "topic": "Vulnerabilities",
