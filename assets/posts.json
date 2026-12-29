@@ -1,5 +1,24 @@
 [
  {
+  "slug": "the-ehr-was-safe-the-patient-data-was-not-what-the-university-hospitals",
+  "title": "The EHR was safe. The patient data was not: what the University Hospitals breach teaches clinics.",
+  "topic": "Security Operations",
+  "date": "2026-12-30",
+  "minutes": 5,
+  "excerpt": "On December 21, 2026, University Hospitals in Cleveland, Ohio, announced that it was mailing letters to people whose information was involved in a cyber incident. The hospital…",
+  "tags": [
+   "CyberSecurity",
+   "Healthcare",
+   "HIPAA",
+   "DataProtection",
+   "PatientPrivacy",
+   "SmallBusiness",
+   "DataBreach"
+  ],
+  "image": "the-ehr-was-safe-the-patient-data-was-not-what-the-university-hospitals-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "the-ehr-went-dark-for-five-days-what-the-advancedmd-outage-teaches",
   "title": "The EHR went dark for five days: what the AdvancedMD outage teaches clinics about working without their vendor.",
   "topic": "Security Operations",
