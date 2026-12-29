@@ -1,5 +1,24 @@
 [
  {
+  "slug": "the-hipaa-update-slipped-to-july-2027-attackers-did-not-a-six-month",
+  "title": "The HIPAA update slipped to July 2027, attackers did not: a six-month security plan for small practices.",
+  "topic": "Security Operations",
+  "date": "2027-01-01",
+  "minutes": 5,
+  "excerpt": "If you run a medical or dental practice, you may have read that HIPAA now requires multi-factor authentication and encryption everywhere. It does not, at least not yet. The rule…",
+  "tags": [
+   "CyberSecurity",
+   "HIPAA",
+   "Healthcare",
+   "Compliance",
+   "SmallBusiness",
+   "RiskManagement",
+   "MFA"
+  ],
+  "image": "the-hipaa-update-slipped-to-july-2027-attackers-did-not-a-six-month-thumb.jpg",
+  "date_approx": false
+ },
+ {
   "slug": "the-ehr-was-safe-the-patient-data-was-not-what-the-university-hospitals",
   "title": "The EHR was safe. The patient data was not: what the University Hospitals breach teaches clinics.",
   "topic": "Security Operations",
