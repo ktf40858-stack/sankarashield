@@ -29,6 +29,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 
 concurrency:
   group: scheduled-publish
@@ -44,6 +45,28 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      # GUARD (2026-12-28): if a branch is scheduled for later and no publish-at.yml run is
+      # alive for it, the exact-time chain is dead: restart both lanes.
+      - name: Guard - restart dead chains
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          TODAY=$(TZ=America/New_York date +%F)
+          git ls-remote --heads origin 'scheduled-*' | sed 's|.*refs/heads/||' | while read -r B; do
+            D="${B#scheduled-}"
+            date -d "$D" +%F >/dev/null 2>&1 || continue
+            [[ "$D" < "$TODAY" ]] && continue
+            ALIVE=$(gh run list -R "$REPO" -w publish-at.yml -L 60 --json status,headBranch,displayTitle \
+              --jq "[.[] | select(.status != \"completed\") | select(.headBranch == \"$B\" or (.displayTitle | contains(\"$B\")))] | length") || continue
+            echo "$B: $ALIVE run(s) alive"
+            if [ "$ALIVE" = 0 ]; then
+              echo "::warning::No live run for $B: restarting both lanes."
+              for L in 1 2; do gh workflow run publish-at.yml -R "$REPO" --ref "${{ github.event.repository.default_branch }}" -f date="$D" -f lane="$L"; done
+            fi
+          done
 
       - name: Merge the branch scheduled for today
         id: merge

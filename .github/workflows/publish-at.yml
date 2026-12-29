@@ -1,18 +1,16 @@
 # Publish at an exact time, with no dependency on the owner's PC and no dependency on
-# GitHub cron (which ran 4-5 hours late on this repository in December 2026).
-# How it works: a run started by hand (workflow_dispatch) waits up to 5 h 30; if the
-# target time is still further away, it starts the next run itself (workflow_dispatch
-# from GITHUB_TOKEN is allowed and starts at once) and exits. The last run waits until
-# the exact time, merges "scheduled-YYYY-MM-DD" into the default branch, deletes the
-# branch and asks GitHub Pages to rebuild. Deleting the branch stops the chain.
-# The chain STARTS BY ITSELF when a branch "scheduled-YYYY-MM-DD" is pushed (added
-# 2026-12-21: on 21/12 the chain had not been started by hand and the cron backup ran
-# 9 hours late). It can still be started by hand:
-#   gh workflow run publish-at.yml -R OWNER/REPO -f date=YYYY-MM-DD
-# Default time 07:57:30 New York time (Pages build ~1-2 min -> live at ~8:00).
-# The cron workflow scheduled-publish.yml stays as a backup (it merges at 7:58:00 only
-# if the branch still exists).
+# GitHub cron (which ran 4-9 hours late on this repository in December 2026).
+# How it works: pushing a branch "scheduled-YYYY-MM-DD" starts TWO independent lanes.
+# Each lane waits up to 5 h 30, then starts its own next run (workflow_dispatch from
+# GITHUB_TOKEN is allowed and starts at once) until the exact time. Lane 1 publishes at
+# 07:57:30 New York time, lane 2 at 07:58:10 only if lane 1 did not. Publishing = merge
+# the branch into the default branch, delete it, and check that GitHub Pages built it.
+# Deleting the branch stops both lanes.
+# 2026-12-28: second lane, retries on network errors, Pages build check. If both lanes
+# die, scheduled-publish.yml (cron) restarts them.
+# By hand: gh workflow run publish-at.yml -R OWNER/REPO -f date=YYYY-MM-DD -f lane=1
 name: Publish at exact time
+run-name: "Publish ${{ github.event.inputs.date && format('scheduled-{0}', github.event.inputs.date) || github.ref_name }} (lane ${{ github.event.inputs.lane || (github.event_name == 'push' && '1+2' || '1') }})"
 
 on:
   push:
@@ -31,21 +29,28 @@ on:
         description: "Seconds before relaying to a new run (tests only)"
         required: false
         default: "19800"
+      lane:
+        description: "Lane: 1 (main) or 2 (backup, 40 s later)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
   pages: write
   actions: write
 
-concurrency:
-  group: publish-at-${{ github.event.inputs.date || github.ref_name }}
-  cancel-in-progress: false
-
 jobs:
   publish:
     if: github.event_name == 'workflow_dispatch' || github.event.deleted != true
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(github.event_name == 'push' && '["1","2"]' || format('["{0}"]', github.event.inputs.lane || '1')) }}
+    concurrency:
+      group: publish-at-${{ github.event.inputs.date || github.ref_name }}-lane-${{ matrix.lane }}
+      cancel-in-progress: false
     steps:
       - name: Checkout default branch
         uses: actions/checkout@v4
@@ -61,58 +66,86 @@ jobs:
           AT: ${{ github.event.inputs.at }}
           MAIN: ${{ github.event.repository.default_branch }}
           RELAY: ${{ github.event.inputs.relay_after }}
+          LANE: ${{ matrix.lane }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
         run: |
+          stop() { echo "$1"; echo "done=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          # 0 = branch exists, 1 = branch is really gone. A network error is NOT "gone":
+          # it is retried for about 5 minutes, then the run fails (GitHub emails the owner).
+          branch_exists() {
+            local try rc
+            for try in 1 2 3 4 5 6 7 8 9 10; do
+              rc=0; git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null || rc=$?
+              [ "$rc" = 0 ] && return 0
+              [ "$rc" = 2 ] && return 1
+              echo "Network error on ls-remote (code $rc), try $try, retrying in 30 s..."; sleep 30
+            done
+            echo "::error::GitHub unreachable after 10 tries."; exit 1
+          }
           # Started by a push: the date comes from the branch name, default time.
           [ -z "$DAY" ] && DAY="${GITHUB_REF_NAME#scheduled-}"
           [ -z "$AT" ] && AT="07:57:30"
-          if ! date -d "$DAY" +%F >/dev/null 2>&1; then
-            echo "Branch $GITHUB_REF_NAME has no valid date: nothing to do."
-            echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
+          date -d "$DAY" +%F >/dev/null 2>&1 || stop "Branch $GITHUB_REF_NAME has no valid date: nothing to do."
           BRANCH="scheduled-$DAY"
           TARGET=$(TZ=America/New_York date -d "$DAY $AT" +%s)
-          echo "Target: $(TZ=America/New_York date -d @$TARGET) (New York)"
-          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
-            echo "No branch $BRANCH: nothing to publish (already published or cancelled)."
-            echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
+          [ "$LANE" = 2 ] && TARGET=$(( TARGET + 40 ))
+          echo "Lane $LANE, target: $(TZ=America/New_York date -d @$TARGET) (New York)"
+          branch_exists || stop "No branch $BRANCH: nothing to publish (already published or cancelled)."
           REM=$(( TARGET - $(date +%s) ))
           LIMIT=${RELAY:-19800}   # 5 h 30 by default, under the 6 h job limit
           if [ "$REM" -gt "$LIMIT" ]; then
-            echo "Target in $REM s: waiting $LIMIT s, then relaying to a new run."
-            sleep "$LIMIT"
-            if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
-              echo "Branch $BRANCH gone: chain stopped."
-              echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-            OK=0
-            for TRY in 1 2 3; do
-              if gh workflow run publish-at.yml -R "${{ github.repository }}" --ref "$MAIN" -f date="$DAY" -f at="$AT" -f relay_after="$LIMIT"; then OK=1; break; fi
-              echo "Relay attempt $TRY failed, retrying in 20 s..."; sleep 20
+            NAP=$LIMIT
+            # The first wait of lane 2 is half as long, so both lanes never relay together.
+            if [ "$LANE" = 2 ] && [ "$EVENT" = push ]; then NAP=$(( LIMIT / 2 )); fi
+            echo "Target in $REM s: waiting $NAP s, then relaying to a new run."
+            sleep "$NAP"
+            branch_exists || stop "Branch $BRANCH gone: chain stopped."
+            for TRY in 1 2 3 4 5 6 7 8; do
+              if gh workflow run publish-at.yml -R "$REPO" --ref "$MAIN" -f date="$DAY" -f at="$AT" -f relay_after="$LIMIT" -f lane="$LANE"; then
+                stop "Relayed."
+              fi
+              echo "Relay attempt $TRY failed, retrying in 45 s..."; sleep 45
             done
             # A failed relay fails this run, so GitHub emails the owner.
-            [ "$OK" = 1 ] || { echo "::error::Relay failed 3 times: the chain is broken."; exit 1; }
-            echo "Relayed."
-            echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
+            echo "::error::Relay failed 8 times: lane $LANE is broken."; exit 1
           fi
           if [ "$REM" -gt 0 ]; then echo "Waiting $REM s..."; sleep "$REM"; fi
-          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
-            echo "Branch $BRANCH already published by another run."
-            echo "done=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git fetch origin "$BRANCH" "$MAIN"
-          git reset --hard "origin/$MAIN"
-          git merge --ff-only "origin/$BRANCH" || git merge --no-edit "origin/$BRANCH"
-          git push origin "HEAD:$MAIN"
-          git push origin --delete "$BRANCH"
-          echo "done=true" >> "$GITHUB_OUTPUT"
-          echo "Published $BRANCH at $(TZ=America/New_York date)"
+          for TRY in 1 2 3 4 5 6; do
+            branch_exists || stop "Branch $BRANCH already published by another run."
+            if git fetch origin "$BRANCH" "$MAIN" \
+              && git reset --hard "origin/$MAIN" \
+              && { git merge --ff-only "origin/$BRANCH" || git merge --no-edit "origin/$BRANCH"; } \
+              && git push origin "HEAD:$MAIN"; then
+              git push origin --delete "$BRANCH" || echo "Branch not deleted (maybe already deleted)."
+              echo "done=true" >> "$GITHUB_OUTPUT"
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              echo "Published $BRANCH by lane $LANE at $(TZ=America/New_York date)"
+              exit 0
+            fi
+            git merge --abort 2>/dev/null || true
+            echo "Publish attempt $TRY failed, retrying in 10 s..."; sleep 10
+          done
+          echo "::error::Could not publish $BRANCH after 6 tries."; exit 1
 
-      - name: Request a GitHub Pages build
+      - name: Request a GitHub Pages build and check it
         if: steps.merge.outputs.done == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ steps.merge.outputs.sha }}
         run: |
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Build request refused: the push should still trigger the build."
+          gh api -X POST "repos/$REPO/pages/builds" || echo "Build request refused: the push should still trigger the build."
+          # Two builds of the same commit often start together and one ends "errored":
+          # only the absence of any "built" one matters.
+          for TRY in $(seq 1 30); do
+            sleep 15
+            LIST=$(gh api "repos/$REPO/pages/builds?per_page=5" --jq ".[] | select(.commit == \"$SHA\") | .status" || true)
+            if echo "$LIST" | grep -qx built; then echo "Pages built at $(TZ=America/New_York date)"; exit 0; fi
+            if [ -n "$LIST" ] && ! echo "$LIST" | grep -qvx errored; then
+              echo "Build errored, requesting a new one."; gh api -X POST "repos/$REPO/pages/builds" || true
+            fi
+          done
+          echo "::error::Pages build not confirmed after 7 min 30."; exit 1
